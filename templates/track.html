@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto w-full fade-in">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold text-navyBlue mb-2">Track Application Status</h2>
+        <p class="text-gray-500">Enter your Complaint ID to get live AI-routing updates from municipal personnel. (स्थिति जांचें)</p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-2 mb-8 flex items-center relative z-20">
+        <div class="pl-4 text-gray-400"><i class="fa-solid fa-magnifying-glass text-xl"></i></div>
+        <input type="text" id="search-id" placeholder="Enter Registration ID (e.g. 550e8400-e29b-41d4-a716-446655440000)" 
+            class="w-full flex-grow bg-transparent border-0 focus:ring-0 p-4 text-gray-900 font-mono focus:outline-none">
+        <button id="search-btn" onclick="trackIssue()" class="bg-navyBlue hover:bg-blue-900 text-white font-bold py-3 px-8 rounded-xl transition shadow-sm h-full flex items-center ml-2">
+            Track
+        </button>
+    </div>
+
+    <!-- Loader state -->
+    <div id="loader-state" class="hidden text-center py-12 fade-in relative z-10">
+        <div class="loader w-12 h-12 border-[4px]"></div>
+        <p class="text-gray-500 font-medium mt-4">Connecting to Municipal Database...</p>
+    </div>
+
+    <!-- Result Card -->
+    <div id="result-card" class="hidden bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden fade-in relative z-10">
+        <div class="bg-gray-50 px-6 py-4 border-b border-gray-100 flex justify-between items-center sm:flex-row flex-col gap-4">
+            <div>
+                <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">Registration ID</p>
+                <div class="font-mono font-bold text-gray-900 truncate max-w-[200px] sm:max-w-xs" id="r-id" title=""></div>
+            </div>
+            <div id="r-status-badge"></div>
+        </div>
+        
+        <div class="p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                
+                <div>
+                    <p class="text-sm font-semibold text-gray-500 mb-1">AI Classification Category</p>
+                    <div class="flex items-center gap-2">
+                        <div class="bg-slate-100 text-slate-700 w-8 h-8 rounded-lg flex items-center justify-center border border-slate-200"><i class="fa-solid fa-tag"></i></div>
+                        <span id="r-category" class="font-bold text-lg text-gray-900"></span>
+                    </div>
+                </div>
+                
+                <div>
+                    <p class="text-sm font-semibold text-gray-500 mb-1">Assigned Department</p>
+                    <div class="flex items-center gap-2">
+                        <div class="bg-blue-50 text-blue-700 w-8 h-8 rounded-lg flex items-center justify-center border border-blue-100"><i class="fa-solid fa-building-flag"></i></div>
+                        <span id="r-dept" class="font-bold text-lg text-gray-900"></span>
+                    </div>
+                </div>
+                
+                <div>
+                    <p class="text-sm font-semibold text-gray-500 mb-1">Priority Level</p>
+                    <div id="r-priority" class="mt-1"></div>
+                </div>
+                
+                <div>
+                    <p class="text-sm font-semibold text-gray-500 mb-1">Reported On</p>
+                    <p id="r-date" class="font-medium text-gray-900 mt-1"></p>
+                </div>
+            </div>
+
+            <hr class="my-8 border-gray-100">
+
+            <div>
+                <p class="text-sm font-semibold text-gray-500 mb-2">Original Complaint Description</p>
+                <div class="bg-gray-50 rounded-xl p-5 border border-gray-200 text-gray-700 leading-relaxed italic relative">
+                    <i class="fa-solid fa-quote-left absolute top-3 left-3 text-4xl text-gray-200/50 -z-0"></i>
+                    <span id="r-desc" class="relative z-10 text-sm"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Empty / Error state -->
+    <div id="error-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-gray-100 shadow-sm fade-in">
+        <div class="mx-auto w-16 h-16 bg-red-50 text-urgentRed rounded-full flex items-center justify-center mb-4">
+            <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Complaint Not Found</h3>
+        <p class="text-gray-500 max-w-sm mx-auto">Please check the ID you entered. It should look like a standard UUID.</p>
+    </div>
+
+</div>
+
+<script>
+    async function trackIssue() {
+        const id = document.getElementById('search-id').value.trim();
+        if(!id) return;
+        
+        document.getElementById('result-card').classList.add('hidden');
+        document.getElementById('error-state').classList.add('hidden');
+        document.getElementById('loader-state').classList.remove('hidden');
+        
+        try {
+            // Note: We're calling the `/complaints` endpoint mapped to admins in previous steps and filtering locally, 
+            // In a real prod this would call a GET /complaint/{id} public hook.
+            const response = await fetch(`/api/complaints/${id}`);
+            
+            if(response.ok) {
+                const data = await response.json();
+                renderCard(data);
+            } else {
+                throw new Error("Not Found");
+            }
+        } catch (e) {
+            document.getElementById('loader-state').classList.add('hidden');
+            document.getElementById('error-state').classList.remove('hidden');
+        }
+    }
+    
+    function renderCard(data) {
+        document.getElementById('r-id').innerText = data.id;
+        document.getElementById('r-id').title = data.id;
+        document.getElementById('r-category').innerText = data.category;
+        document.getElementById('r-dept').innerText = data.assigned_to || 'General Pool';
+        document.getElementById('r-desc').innerText = data.description;
+        
+        const d = new Date(data.created_at);
+        document.getElementById('r-date').innerText = d.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        
+        // Status logic
+        const s = data.status.toLowerCase();
+        let sHtml = `<span class="bg-yellow-100 text-yellow-800 border-yellow-200 border px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Pending Validation</span>`;
+        if (s.includes('progress')) sHtml = `<span class="bg-blue-100 text-blue-800 border-blue-200 border px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-person-digging"></i> In Progress</span>`;
+        if (s.includes('resolved')) sHtml = `<span class="bg-indiaGreen/10 text-indiaGreen border-indiaGreen/30 border px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"><i class="fa-solid fa-check-double"></i> Resolved</span>`;
+        document.getElementById('r-status-badge').innerHTML = sHtml;
+        
+        // Priority Logic
+        const p = data.priority.toLowerCase();
+        let pHtml = `<span class="px-3 py-1 rounded-full border border-gray-200 bg-gray-50 font-bold text-gray-600 text-xs uppercase inline-block">Normal</span>`;
+        if (p === 'high' || p === 'urgent') pHtml = `<span class="px-3 py-1 rounded-full border border-red-200 bg-red-50 font-bold text-urgentRed text-xs uppercase inline-block flex items-center w-max gap-1"><i class="fa-solid fa-fire"></i> High Priority</span>`;
+        document.getElementById('r-priority').innerHTML = pHtml;
+        
+        document.getElementById('loader-state').classList.add('hidden');
+        document.getElementById('result-card').classList.remove('hidden');
+    }
+    
+    // Allow enter key mapping
+    document.getElementById('search-id').addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("search-btn").click();
+        }
+    });
+
+</script>
+{% endblock %}

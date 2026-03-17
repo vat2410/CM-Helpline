@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovLine 🇮🇳 - Citizen Helpline</title>
+    <!-- Tailwind CSS (CDN for simple minimal setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: '#FF9933',
+                        whiteish: '#FFFFFF',
+                        indiaGreen: '#138808',
+                        navyBlue: '#000080'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #FF9933;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
+    <!-- Notifications -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-x-[150%] opacity-0 max-w-sm w-full bg-white shadow-xl rounded-lg border-l-4 p-4">
+        <div class="flex items-start">
+            <div class="flex-shrink-0" id="toast-icon-container">
+                <i id="toast-icon" class="fa-solid fa-check-circle mt-0.5"></i>
+            </div>
+            <div class="ml-3 w-0 flex-1 pt-0.5">
+                <p id="toast-title" class="text-sm font-semibold text-gray-900"></p>
+                <p id="toast-desc" class="mt-1 text-sm text-gray-500"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-40 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" class="h-8" alt="Gov Logo">
+                    <span class="font-bold text-xl tracking-tight text-slate-900 hidden sm:block">GovLine</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="user-info" class="hidden text-sm font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full flex items-center gap-2">
+                        <i class="fa-solid fa-user"></i> <span id="user-name-display"></span>
+                    </div>
+                    <button id="logout-btn" onclick="logout()" class="hidden text-sm font-bold text-red-600 hover:text-red-800 transition">Log Out <i class="fa-solid fa-arrow-right-from-bracket ml-1"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id="app-content">
+        <!-- Content gets injected here -->
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

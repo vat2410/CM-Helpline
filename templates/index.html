@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto w-full fade-in">
+    <div class="text-center mb-10">
+        <div class="inline-block bg-orange-100 text-saffron px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-orange-200 shadow-sm">
+            Public Beta version 1.0
+        </div>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-navyBlue tracking-tight mb-4">
+            Report Civic Issues Instantly.
+        </h2>
+        <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            Welcome to the AI-driven Citizen Helpline. Whether it's a broken road, electrical hazard, or water leak, our system instantly categorizes your request and notifies the responsible department.
+        </p>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+        
+        <!-- Submit Card -->
+        <a href="/submit" class="group bg-white rounded-2xl p-8 border border-gray-200 shadow-sm hover:shadow-xl hover:border-saffron transition-all flex flex-col h-full relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110">
+                <i class="fa-solid fa-bullhorn text-8xl text-saffron"></i>
+            </div>
+            <div class="w-14 h-14 bg-orange-50 text-saffron rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-orange-100 relative z-10">
+                <i class="fa-solid fa-plus text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2 relative z-10 group-hover:text-saffron transition-colors">Raise Complaint</h3>
+            <p class="text-gray-500 relative z-10 flex-grow">
+                Raise an AI-categorized civic alert for problems in your neighborhood. (शिकायत दर्ज करें)
+            </p>
+            <div class="mt-6 font-semibold text-saffron relative z-10 flex items-center">
+                Submit Alert <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+        </a>
+
+        <!-- Track Complaint Card -->
+        <a href="/track" class="group bg-white rounded-2xl p-8 border border-gray-200 shadow-sm hover:shadow-xl hover:border-gray-500 transition-all flex flex-col h-full relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110">
+                <i class="fa-solid fa-magnifying-glass text-8xl text-gray-500"></i>
+            </div>
+            <div class="w-14 h-14 bg-gray-50 text-gray-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-gray-200 relative z-10">
+                <i class="fa-solid fa-route text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2 relative z-10 group-hover:text-gray-600 transition-colors">Track Status</h3>
+            <p class="text-gray-500 relative z-10 flex-grow">
+                Enter your Tracking ID to view live progress updates synced with municipal workers.
+            </p>
+            <div class="mt-6 font-semibold text-gray-600 relative z-10 flex items-center">
+                Check Status <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+        </a>
+
+        <!-- Apply Certificate Card -->
+        <a href="/apply-certificate" class="group bg-white rounded-2xl p-8 border border-gray-200 shadow-sm hover:shadow-xl hover:border-blue-600 transition-all flex flex-col h-full relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110">
+                <i class="fa-solid fa-file-signature text-8xl text-blue-600"></i>
+            </div>
+            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-100 relative z-10">
+                <i class="fa-solid fa-id-card text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2 relative z-10 group-hover:text-blue-600 transition-colors">Apply Certificate</h3>
+            <p class="text-gray-500 relative z-10 flex-grow">
+                Request official Domicile, Income, or Residence certificates directly online. (प्रमाण पत्र)
+            </p>
+            <div class="mt-6 font-semibold text-blue-600 relative z-10 flex items-center">
+                New Request <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+        </a>
+
+        <!-- My Certificates Card -->
+        <a href="/certificates" class="group bg-white rounded-2xl p-8 border border-gray-200 shadow-sm hover:shadow-xl hover:border-indiaGreen transition-all flex flex-col h-full relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110">
+                <i class="fa-solid fa-folder-open text-8xl text-indiaGreen"></i>
+            </div>
+            <div class="w-14 h-14 bg-green-50 text-indiaGreen rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-green-100 relative z-10">
+                <i class="fa-solid fa-bookmark text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2 relative z-10 group-hover:text-indiaGreen transition-colors">My Certificates</h3>
+            <p class="text-gray-500 relative z-10 flex-grow">
+                Review approved certificates, monitor pending applications, and read official remarks.
+            </p>
+            <div class="mt-6 font-semibold text-indiaGreen relative z-10 flex items-center">
+                View Wallet <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+        </a>
+
+    </div>
+    
+    <!-- Trust Badges -->
+    <div class="mt-12 flex justify-center items-center gap-8 text-gray-400">
+        <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i> <span class="text-sm font-medium">Gov Identity</span></div>
+        <div class="flex items-center gap-2"><i class="fa-solid fa-bolt"></i> <span class="text-sm font-medium">Instant Filing</span></div>
+        <div class="flex items-center gap-2"><i class="fa-solid fa-lock"></i> <span class="text-sm font-medium">Citizen Privacy First</span></div>
+    </div>
+</div>
+{% endblock %}
